@@ -1,3 +1,4 @@
+```
 int main() {
     printf("%d\n", 2+3);
 }
@@ -193,3 +194,55 @@ p = NULL；
 数组占用100字节，初始化为只含`\0`的空串；buffer[0] = '\0'，后面剩下 99 个位置自动填充 0
 `char buffer[] = "";`
 数组只分配1字节，就存一个`\0`，空间很小
+字符串数组：
+`char *arr []`
+各个字符串独立存放，长度可以不一样；arr[1]只存地址，不存字符串内容！
+arr[1] = "hi" 拿到 `"hi"` 的起始地址，把这个地址放进 `arr[0]` 这个格子里!
+把 `char *arr[]` 放到函数参数里，编译器自动看成 `char **a`！！
+char arr[M][N]（二维字符数组）每行固定
+# 单字符输入输出：
+`getchar()` ：
+- 会读换行 \n、空格，scanf 不会,注意会吃掉scanf遗留在缓冲区的换行
+- 想让程序一直读字符、原样输出，你不知道用户会输入多少个字符:
+int ch;
+while( (ch = getchar()) != EOF )
+{
+    putchar(ch);
+}
+EOF:
+- 作用：作为读取结束信号，用于不知道数据长度时终止读取循环
+- 键盘触发：Windows Ctrl+Z；Linux Ctrl+D
+# 字符串函数：
+# strlen
+char str[] = "hello";
+strlen(str);  // 5，有效字符数量，运行时去挨个扫直到'\0'
+sizeof(str);  // 6，整个数组占用字节：h e l l o \0 一共6个
+- `size_t strlen(const char *s);`
+- 头文件：`#include <string.h>`
+# strcmp
+- `int strcmp(const char *s1, const char *s2);`
+- 头文件：`#include <string.h>`
+- 功能：按ASCII码逐字符比较两个字符串
+- strcmp("abc", "abd");  得到-1； bbc>abc>Abc
+char a[]="abc",b[]="abc";
+if(a == b)   // ❌ 比较的是数组地址，不是里面文字！永远不相等
+if(strcmp(a,b)==/>/<0) // ✅ 正确比较字符串内容
+# strcpy
+- `char *strcpy(char *restrict dst, const char *restrict src);`
+- 功能：把src字符串（包含'\0'）拷贝到dst
+- src：源字符串（只读const）；dst：目标内存（可写）
+- restrict：承诺src、dst内存不重叠（C99），重叠会出错
+- ⚠️重点坑：dst数组空间一定要足够，防止溢出；数组不能直接用=赋值
+## 动态复制字符串
+`char *dst = (char*)malloc(strlen(src)+1);`
+`strcpy(dst, src);`
+`free(dst);`
+## 枚举：把一组含义相关的整数打包，给数字起名字
+自动计数：默认从 0 开始，后面每一项 = 前一项 + 1
+`enum Color {RED,YELLOW,GREEN,NumCOLORS};`
+`enum Color t = RED; // 变量类型是 enum Color`
+`void func(enum Color c){} // 函数参数也可以用这个类型`
+- NumCOLORS 不是有效选项，利用自增规则，自动等于前面成员总数
+- 用来定义对应字符串数组长度：`char *name[NumCOLORS]`
+- 边界判断：`if(x >=0 && x < NumCOLORS)`，替代冗长 switch
+
